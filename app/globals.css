@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* --- Core palette: ミニマル・ハイテック --- */
+  --color-obsidian: #0a0a0b; /* 漆黒 / background */
+  --color-graphite: #141417; /* surface */
+  --color-aluminium: #8a8f98; /* アルミニウムグレー */
+  --color-titanium: #f4f5f7; /* チタンホワイト / text */
+  --color-lightning: #e2e8f0; /* アクセント：発光シルバー */
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* hard, metallic glow */
+  --shadow-lightning: 0 0 0 1px rgba(226, 232, 240, 0.15),
+    0 0 24px -4px rgba(226, 232, 240, 0.45);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-titanium);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* hide scrollbar chrome for the cinematic feel, keep functionality */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-graphite);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* thin animated scanline used in hero */
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
